@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <title>EarthWitness — Eight questions. One planet.</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">◎</span> EarthWitness
+    </a>
+    <span id="date" class="date"></span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">
+        <span class="pulse"></span> DAILY GEOGRAPHY MYSTERY
+      </div>
+      <h1>Somewhere on <em>Earth.</em></h1>
+      <p>Eight questions. One secret place. A planet that talks back.</p>
+    </section>
+
+    <div class="layout">
+      <aside class="planet-panel panel">
+        <div class="globe-wrap" id="globeWrap">
+          <canvas id="globe" width="640" height="640"
+                  aria-label="Animated globe"></canvas>
+          <div class="orbit"></div>
+        </div>
+
+        <div class="planet-caption">
+          <span id="mode" class="mode">Connecting to Earth</span>
+          <h2 id="planetTitle">Where am I?</h2>
+          <p id="planetDescription">
+            Ask about my weather, daylight, terrain, and surroundings.
+          </p>
+        </div>
+
+        <div class="progress">
+          <div class="progress-label">
+            <span>Questions remaining</span>
+            <strong id="remaining">8 / 8</strong>
+          </div>
+          <div id="segments" class="segments"></div>
+        </div>
+
+        <div id="result" class="result" hidden>
+          <div class="score">
+            <strong id="points"></strong>
+            <span>POINTS</span>
+          </div>
+          <pre id="shareText"></pre>
+          <button type="button" id="shareButton" class="primary wide">
+            Copy result
+          </button>
+          <p id="shareStatus" role="status"></p>
+          <p class="next-day">A new mystery arrives at midnight UTC.</p>
+        </div>
+      </aside>
+
+      <section class="conversation panel">
+        <div class="conversation-head">
+          <div>
+            <span class="eyebrow">TRANSMISSION</span>
+            <h2>Ask the planet</h2>
+          </div>
+          <span class="small-status" id="turnLabel">Turn 1</span>
+        </div>
+
+        <div id="history" class="history" aria-live="polite"></div>
+
+        <div id="thinking" class="thinking" hidden>
+          <span></span><span></span><span></span>
+          Listening to the atmosphere…
+        </div>
+
+        <div id="message" class="message" role="alert" hidden></div>
+
+        <div id="controls" hidden>
+          <div class="suggestions" id="suggestions">
+            <button type="button">Is it daylight?</button>
+            <button type="button">Would I need a jacket?</button>
+            <button type="button">Are you near an ocean?</button>
+            <button type="button">Which hemisphere?</button>
+          </div>
+
+          <form id="askForm" class="ask-form">
+            <label class="sr-only" for="question">Ask Earth</label>
+            <textarea id="question" rows="2" maxlength="300" required
+                      placeholder="What does the air feel like?"></textarea>
+            <div class="ask-actions">
+              <button id="factsButton" type="button" class="secondary">
+                Offline clue
+              </button>
+              <button id="askButton" type="submit" class="primary">
+                Ask Earth ↗
+              </button>
+            </div>
+          </form>
+
+          <p id="warning" class="warning" hidden>
+            One question remains. Asking it ends the game and reveals
+            the answer. Make your guess now to score.
+          </p>
+
+          <form id="guessForm" class="guess-form">
+            <label for="guess">Ready to make your final guess?</label>
+            <div class="guess-row">
+              <input id="guess" maxlength="120" required
+                     autocomplete="off"
+                     placeholder="City, country or both">
+              <button type="submit" class="guess-button">Guess</button>
+            </div>
+            <small>One final guess. A correct country earns partial points.</small>
+          </form>
+        </div>
+
+        <div id="finished" class="finished" hidden>
+          <h3 id="finishedTitle"></h3>
+          <p id="finishedDescription"></p>
+        </div>
+
+        <button id="retryButton" class="secondary" type="button" hidden>
+          Reconnect
+        </button>
+      </section>
+    </div>
+
+    <details class="rules panel">
+      <summary>How the game works</summary>
+      <p>
+        Everyone gets the same secret city each UTC day. Questions and offline
+        clues each spend a turn. Clues become more specific as you play.
+      </p>
+      <p>
+        A correct city starts at 1,000 points and loses 100 per question.
+        A correct country starts at 250 and loses 25 per question.
+        A wrong guess or eight questions without a guess scores zero.
+      </p>
+      <p>
+        Weather is supplied by Open-Meteo. AI answers can make mistakes.
+        No account is required. Your session is stored temporarily on the server.
+      </p>
+    </details>
+  </main>
+
+  <footer>
+    <span>EarthWitness · One planet, sixty possibilities.</span>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+      Weather by Open-Meteo
+    </a>
+  </footer>
+</body>
+</html>
